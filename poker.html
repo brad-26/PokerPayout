@@ -26,6 +26,20 @@
     padding: 6px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
 
+  /* Mode toggle */
+  .mode-toggle {
+    display: flex; gap: 0; margin-bottom: 1rem;
+    background: #26262b; border: 1px solid #3a3a40; border-radius: 10px;
+    overflow: hidden;
+  }
+  .mode-btn {
+    flex: 1; padding: 10px; text-align: center;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    background: none; border: none; color: #8b8b95;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mode-btn.active { background: #3a3a40; color: #e0e0e4; }
+
   .card {
     background: #26262b; border: 1px solid #3a3a40; border-radius: 16px;
     padding: 1.25rem; margin-bottom: 1rem;
@@ -34,6 +48,7 @@
   .card-title {
     font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
     letter-spacing: 1.5px; color: #9ca3af; margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: space-between;
   }
 
   /* Chips */
@@ -42,8 +57,25 @@
     display: flex; align-items: center; gap: 6px;
     background: #2e2e34; border: 1px solid #3a3a40;
     border-radius: 20px; padding: 5px 12px; font-size: 13px; font-weight: 500;
+    cursor: default;
   }
+  .chip-pill.editable { cursor: pointer; }
+  .chip-pill.editable:hover { border-color: #6b7280; }
   .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+
+  .chip-edit-form {
+    display: none; margin-top: 0.75rem;
+    background: #1a1a1e; border: 1px solid #3a3a40; border-radius: 10px; padding: 0.75rem;
+  }
+  .chip-edit-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .chip-edit-row .dot { width: 9px; height: 9px; }
+  .chip-edit-row span { font-size: 13px; font-weight: 600; min-width: 50px; }
+  .chip-edit-input {
+    width: 80px; background: #2e2e34; border: 1px solid #3a3a40; border-radius: 6px;
+    padding: 4px 8px; font-size: 13px; font-weight: 700; color: #e0e0e4; outline: none; text-align: right;
+  }
+  .chip-edit-input:focus { border-color: #6b7280; }
+  .chip-edit-actions { display: flex; gap: 6px; margin-top: 8px; }
 
   /* Players */
   .player {
@@ -88,6 +120,14 @@
     border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .btn-sm.primary { background: #4a4a52; color: #e0e0e4; }
+
+  /* Quick buy-in presets */
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.5rem; }
+  .preset-btn {
+    background: #333338; color: #c0c0c8; border: 1px solid #3a3a40;
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .preset-btn:hover { background: #4a4a52; color: #e0e0e4; }
 
   /* Inline money form */
   .money-form {
@@ -140,7 +180,7 @@
   /* Cash out */
   .cashout-block { margin-bottom: 0.75rem; }
   .cashout-name { font-weight: 700; margin-bottom: 0.5rem; font-size: 0.95rem; }
-  .chip-inputs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 0.4rem; }
+  .chip-inputs { display: grid; gap: 6px; margin-bottom: 0.4rem; }
   .chip-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .chip-col input {
     width: 100%; text-align: center;
@@ -155,7 +195,19 @@
     padding: 4px 2px; border-top: 1px solid #3a3a40; margin-top: 2px;
   }
   .chip-value-row strong { color: #4ade80; }
-  .co-divider { border: none; border-top: 1px solid #3a3a40; margin: 0.75rem 0; }
+
+  /* Direct cash out input */
+  .direct-cashout {
+    display: flex; gap: 8px; align-items: center; margin-bottom: 0.4rem;
+  }
+  .direct-cashout-input {
+    flex: 1; background: #2e2e34; border: 1px solid #3a3a40; border-radius: 8px;
+    padding: 8px 10px; font-size: 16px; font-weight: 700; color: #e0e0e4; outline: none;
+  }
+  .direct-cashout-input:focus { border-color: #6b7280; background: #1a1a1e; }
+  .cashout-total-display {
+    font-size: 1.1rem; font-weight: 800; color: #4ade80; min-width: 70px; text-align: right;
+  }
 
   .balance-bar {
     display: flex; align-items: center; justify-content: space-between;
@@ -163,9 +215,11 @@
   }
   .balance-bar.ok { background: #1e2e1e; border: 1px solid #2d5a2d; }
   .balance-bar.off { background: #2e1e1e; border: 1px solid #5a2d2d; }
+  .balance-bar.na { background: #2e2e34; border: 1px solid #3a3a40; }
   .balance-status { font-weight: 700; font-size: 14px; }
   .balance-bar.ok .balance-status { color: #4ade80; }
   .balance-bar.off .balance-status { color: #f87171; }
+  .balance-bar.na .balance-status { color: #8b8b95; }
   .balance-detail { font-size: 12px; color: #8b8b95; }
 
   /* Results */
@@ -185,6 +239,35 @@
   }
   .settle-arrow { color: #4ade80; font-weight: 900; font-size: 16px; }
   .settle-amt { margin-left: auto; font-weight: 800; color: #4ade80; font-size: 1rem; }
+
+  /* Rake info */
+  .rake-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #2e2e34; border: 1px solid #3a3a40; border-radius: 10px;
+    padding: 8px 14px; margin-top: 0.5rem; font-size: 13px;
+  }
+  .rake-label { color: #8b8b95; font-weight: 600; }
+  .rake-val { color: #f87171; font-weight: 800; }
+
+  /* Stakes badge */
+  .stakes-row {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 1rem;
+  }
+  .stakes-badge {
+    background: #333338; border: 1px solid #3a3a40; border-radius: 8px;
+    padding: 4px 12px; font-size: 12px; font-weight: 700; color: #9ca3af;
+  }
+  .stakes-input {
+    background: #2e2e34; border: 1px solid #3a3a40; border-radius: 8px;
+    padding: 4px 10px; font-size: 12px; font-weight: 700; color: #e0e0e4; outline: none; width: 120px;
+  }
+  .stakes-input:focus { border-color: #6b7280; }
+
+  .edit-link {
+    font-size: 11px; font-weight: 600; color: #8b8b95; cursor: pointer;
+    background: none; border: none; text-decoration: underline;
+  }
+  .edit-link:hover { color: #e0e0e4; }
 </style>
 </head>
 <body>
@@ -195,15 +278,35 @@
   <button class="btn-new" onclick="newGame()">New Game</button>
 </div>
 
+<!-- MODE TOGGLE -->
+<div class="mode-toggle">
+  <button class="mode-btn active" id="mode-home" onclick="setMode('home')">Home Game</button>
+  <button class="mode-btn" id="mode-casino" onclick="setMode('casino')">Casino</button>
+</div>
+
 <!-- CHIPS -->
 <div class="card">
-  <div class="card-title">Chip Values</div>
-  <div class="chips-list">
-    <div class="chip-pill"><span class="dot" style="background:#e5e7eb;border:1px solid #9ca3af"></span>White — $0.25</div>
-    <div class="chip-pill"><span class="dot" style="background:#ef4444"></span>Red — $0.50</div>
-    <div class="chip-pill"><span class="dot" style="background:#22c55e"></span>Green — $1.00</div>
-    <div class="chip-pill"><span class="dot" style="background:#3b82f6"></span>Blue — $2.00</div>
-    <div class="chip-pill"><span class="dot" style="background:#111827;border:1px solid #6b7280"></span>Black — $5.00</div>
+  <div class="card-title">
+    <span>Chip Values</span>
+    <button class="edit-link" id="chip-edit-toggle" onclick="toggleChipEdit()">Edit</button>
+  </div>
+  <div class="chips-list" id="chips-list"></div>
+  <div class="chip-edit-form" id="chip-edit-form"></div>
+</div>
+
+<!-- STAKES (casino only) -->
+<div class="card" id="stakes-card" style="display:none;">
+  <div class="card-title">Game Info</div>
+  <div class="stakes-row">
+    <span style="font-size:13px;font-weight:600;color:#8b8b95;">Stakes</span>
+    <input class="stakes-input" id="stakes-input" type="text" placeholder="e.g. 1/2 NL" oninput="saveStakes()" />
+  </div>
+  <div class="stakes-row">
+    <span style="font-size:13px;font-weight:600;color:#8b8b95;">Rake per pot</span>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <span style="font-size:13px;color:#8b8b95;">$</span>
+      <input class="stakes-input" id="rake-input" type="number" min="0" step="1" placeholder="0" style="width:70px;" oninput="saveStakes()" />
+    </div>
   </div>
 </div>
 
@@ -232,11 +335,11 @@
 
 <!-- CASH OUT -->
 <div class="card">
-  <div class="card-title">Cash Out — Count Chips</div>
+  <div class="card-title" id="cashout-title">Cash Out</div>
   <div id="cashout-list"></div>
-  <div class="balance-bar off" id="balance-bar">
-    <span class="balance-status" id="balance-status">No chips counted yet</span>
-    <span class="balance-detail" id="balance-detail">$0.00 / $0.00</span>
+  <div class="balance-bar na" id="balance-bar">
+    <span class="balance-status" id="balance-status">No cash-outs yet</span>
+    <span class="balance-detail" id="balance-detail"></span>
   </div>
 </div>
 
@@ -249,7 +352,7 @@
 </div>
 
 <script>
-const CHIPS = [
+const PRESETS_HOME = [
   { name:'White', color:'#e5e7eb', border:'1px solid #9ca3af', value:0.25 },
   { name:'Red',   color:'#ef4444', border:'none',              value:0.50 },
   { name:'Green', color:'#22c55e', border:'none',              value:1.00 },
@@ -257,13 +360,27 @@ const CHIPS = [
   { name:'Black', color:'#111827', border:'1px solid #6b7280', value:5.00 },
 ];
 
+const PRESETS_CASINO = [
+  { name:'White', color:'#e5e7eb', border:'1px solid #9ca3af', value:1 },
+  { name:'Red',   color:'#ef4444', border:'none',              value:5 },
+  { name:'Green', color:'#22c55e', border:'none',              value:25 },
+  { name:'Black', color:'#111827', border:'1px solid #6b7280', value:100 },
+  { name:'Purple',color:'#a855f7', border:'none',              value:500 },
+];
+
+const BUYIN_PRESETS_HOME = [5, 10, 20];
+const BUYIN_PRESETS_CASINO = [100, 200, 500];
+
 const STORAGE_KEY = 'pokertracker_game';
+let mode = 'home';
+let chips = [];
 let players = [];
 let nextId = 1;
+let stakes = '';
+let rake = 0;
 
-// ── Persistence ────────────────────────────────────────────────────────────
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ players, nextId }));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode, chips, players, nextId, stakes, rake }));
   const now = new Date();
   document.getElementById('save-indicator').textContent =
     'Saved ' + now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
@@ -272,30 +389,118 @@ function save() {
 function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
+    if (!raw) { chips = PRESETS_HOME.map(c => ({...c})); return; }
     const data = JSON.parse(raw);
+    mode    = data.mode    || 'home';
+    chips   = data.chips   || PRESETS_HOME.map(c => ({...c}));
     players = data.players || [];
     nextId  = data.nextId  || players.length + 1;
-  } catch(e) { /* corrupt storage — start fresh */ }
+    stakes  = data.stakes  || '';
+    rake    = data.rake    || 0;
+  } catch(e) { chips = PRESETS_HOME.map(c => ({...c})); }
 }
 
-// ── Helpers ────────────────────────────────────────────────────────────────
 const fmt      = n => '$' + Math.abs(n).toFixed(2);
-const totalIn  = p => p.buyins.reduce((a,b)=>a+b, 0);
-const chipVal  = p => p.chips.reduce((s,q,i)=>s+q*CHIPS[i].value, 0);
-const potTotal = () => players.reduce((s,p)=>s+totalIn(p), 0);
-const chipsTotal = () => players.reduce((s,p)=>s+chipVal(p), 0);
+const totalIn  = p => p.buyins.reduce((a,b) => a+b, 0);
+const potTotal = () => players.reduce((s,p) => s+totalIn(p), 0);
+
+function playerCashout(p) {
+  if (mode === 'home') {
+    return p.chips.reduce((s,q,i) => s + q * (chips[i] ? chips[i].value : 0), 0);
+  }
+  return p.cashout || 0;
+}
+const cashoutTotal = () => players.reduce((s,p) => s+playerCashout(p), 0);
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('mode-home').className   = 'mode-btn' + (m==='home'   ? ' active' : '');
+  document.getElementById('mode-casino').className  = 'mode-btn' + (m==='casino' ? ' active' : '');
+  document.getElementById('stakes-card').style.display = m==='casino' ? 'block' : 'none';
+
+  if (m === 'home') chips = PRESETS_HOME.map(c => ({...c}));
+  else chips = PRESETS_CASINO.map(c => ({...c}));
+
+  players.forEach(p => {
+    p.chips = new Array(chips.length).fill(0);
+    p.cashout = 0;
+  });
+
+  save(); render();
+}
+
+function saveStakes() {
+  stakes = document.getElementById('stakes-input').value;
+  rake   = parseFloat(document.getElementById('rake-input').value) || 0;
+  save();
+}
 
 // ── Render ─────────────────────────────────────────────────────────────────
 function render() {
+  renderChips();
   renderPlayers();
   renderCashout();
   renderBalance();
   renderResults();
   document.getElementById('pot-total').textContent = fmt(potTotal());
+  document.getElementById('mode-home').className   = 'mode-btn' + (mode==='home'   ? ' active' : '');
+  document.getElementById('mode-casino').className  = 'mode-btn' + (mode==='casino' ? ' active' : '');
+  document.getElementById('stakes-card').style.display = mode==='casino' ? 'block' : 'none';
+  if (mode === 'casino') {
+    document.getElementById('stakes-input').value = stakes;
+    document.getElementById('rake-input').value = rake || '';
+  }
+}
+
+function renderChips() {
+  document.getElementById('chips-list').innerHTML = chips.map(c =>
+    `<div class="chip-pill"><span class="dot" style="background:${c.color};border:${c.border}"></span>${c.name} — ${fmt(c.value)}</div>`
+  ).join('');
+}
+
+function toggleChipEdit() {
+  const form = document.getElementById('chip-edit-form');
+  if (form.style.display === 'block') {
+    form.style.display = 'none';
+    document.getElementById('chip-edit-toggle').textContent = 'Edit';
+    return;
+  }
+  form.style.display = 'block';
+  document.getElementById('chip-edit-toggle').textContent = 'Close';
+  form.innerHTML = chips.map((c,i) =>
+    `<div class="chip-edit-row">
+      <span class="dot" style="background:${c.color};border:${c.border}"></span>
+      <span>${c.name}</span>
+      <span style="color:#8b8b95;font-size:12px;">$</span>
+      <input class="chip-edit-input" type="number" min="0" step="0.25" value="${c.value}" id="chip-val-${i}" />
+    </div>`
+  ).join('') +
+  `<div class="chip-edit-actions">
+    <button class="btn-green-sm" onclick="saveChipValues()">Save Values</button>
+    <button class="btn-cancel-sm" onclick="resetChipDefaults()">Reset Defaults</button>
+  </div>`;
+}
+
+function saveChipValues() {
+  chips.forEach((c,i) => {
+    const v = parseFloat(document.getElementById('chip-val-'+i).value);
+    if (!isNaN(v) && v >= 0) c.value = v;
+  });
+  document.getElementById('chip-edit-form').style.display = 'none';
+  document.getElementById('chip-edit-toggle').textContent = 'Edit';
+  save(); render();
+}
+
+function resetChipDefaults() {
+  chips = (mode === 'home' ? PRESETS_HOME : PRESETS_CASINO).map(c => ({...c}));
+  document.getElementById('chip-edit-form').style.display = 'none';
+  document.getElementById('chip-edit-toggle').textContent = 'Edit';
+  players.forEach(p => { p.chips = new Array(chips.length).fill(0); p.cashout = 0; });
+  save(); render();
 }
 
 function renderPlayers() {
+  const presets = mode === 'home' ? BUYIN_PRESETS_HOME : BUYIN_PRESETS_CASINO;
   document.getElementById('players-list').innerHTML = players.map(p => `
     <div class="player" id="player-${p.id}">
       <div class="player-top">
@@ -311,11 +516,19 @@ function renderPlayers() {
         <span class="player-in">Total in: <strong>${fmt(totalIn(p))}</strong></span>
       </div>
       <div class="pills">
-        ${p.buyins.map((b,i)=>`<span class="pill-buyin">${fmt(b)} ${i===0?'buy-in':'rebuy'}</span>`).join('')}
+        ${p.buyins.map((b,i) => `<span class="pill-buyin">${fmt(b)} ${i===0?'buy-in':'rebuy'}</span>`).join('')}
       </div>
       ${p.buyins.length === 0
-        ? `<button class="btn-sm primary" onclick="openMoneyForm(${p.id},'buyin')">+ Enter Buy-in</button>`
-        : `<button class="btn-sm" onclick="openMoneyForm(${p.id},'rebuy')">+ Rebuy</button>`
+        ? `<div class="preset-row">${presets.map(v =>
+            `<button class="preset-btn" onclick="quickBuyin(${p.id},${v})">$${v}</button>`
+          ).join('')}
+          <button class="preset-btn" onclick="openMoneyForm(${p.id},'buyin')" style="color:#8b8b95;">Custom</button>
+          </div>`
+        : `<div class="preset-row">${presets.map(v =>
+            `<button class="preset-btn" onclick="quickRebuy(${p.id},${v})">+$${v}</button>`
+          ).join('')}
+          <button class="preset-btn" onclick="openMoneyForm(${p.id},'rebuy')" style="color:#8b8b95;">Custom</button>
+          </div>`
       }
       <div class="money-form" id="money-form-${p.id}">
         <label id="money-form-label-${p.id}">Buy-in Amount ($)</label>
@@ -332,36 +545,63 @@ function renderPlayers() {
 
 function renderCashout() {
   const list = document.getElementById('cashout-list');
+  const title = document.getElementById('cashout-title');
   if (!players.length) {
+    title.textContent = 'Cash Out';
     list.innerHTML = '<p style="color:#9ca3af;font-size:13px;margin-bottom:.75rem;">No players yet.</p>';
     return;
   }
-  list.innerHTML = players.map((p,pi) => `
-    <div class="cashout-block" ${pi>0?'style="padding-top:.75rem;border-top:1px solid #3a3a40;"':''}>
-      <div class="cashout-name">${p.name}</div>
-      <div class="chip-inputs">
-        ${CHIPS.map((c,ci)=>`
-          <div class="chip-col">
-            <span class="dot" style="background:${c.color};border:${c.border};"></span>
-            <input type="number" min="0" step="1" value="${p.chips[ci]}"
-                   oninput="updateChip(${p.id},${ci},this.value)" />
-            <div class="label">${c.name}</div>
-          </div>`).join('')}
+
+  if (mode === 'home') {
+    title.textContent = 'Cash Out — Count Chips';
+    list.innerHTML = players.map((p,pi) => `
+      <div class="cashout-block" ${pi>0?'style="padding-top:.75rem;border-top:1px solid #3a3a40;"':''}>
+        <div class="cashout-name">${p.name}</div>
+        <div class="chip-inputs" style="grid-template-columns:repeat(${chips.length},1fr);">
+          ${chips.map((c,ci) => `
+            <div class="chip-col">
+              <span class="dot" style="background:${c.color};border:${c.border};"></span>
+              <input type="number" min="0" step="1" value="${p.chips[ci] || 0}"
+                     oninput="updateChip(${p.id},${ci},this.value)" />
+              <div class="label">${c.name}</div>
+            </div>`).join('')}
+        </div>
+        <div class="chip-value-row"><span>Chip total</span><strong id="chip-total-${p.id}">${fmt(playerCashout(p))}</strong></div>
       </div>
-      <div class="chip-value-row"><span>Chip total</span><strong id="chip-total-${p.id}">${fmt(chipVal(p))}</strong></div>
-    </div>
-  `).join('');
+    `).join('');
+  } else {
+    title.textContent = 'Cash Out — Enter Totals';
+    list.innerHTML = players.map((p,pi) => `
+      <div class="cashout-block" ${pi>0?'style="padding-top:.75rem;border-top:1px solid #3a3a40;"':''}>
+        <div class="cashout-name">${p.name}</div>
+        <div class="direct-cashout">
+          <span style="color:#8b8b95;font-size:15px;font-weight:700;">$</span>
+          <input class="direct-cashout-input" type="number" min="0" step="1" value="${p.cashout || ''}" placeholder="0.00"
+                 oninput="updateDirectCashout(${p.id},this.value)" />
+        </div>
+      </div>
+    `).join('');
+  }
 }
 
 function renderBalance() {
-  const pot = potTotal(), chips = chipsTotal(), diff = Math.abs(pot - chips);
-  const ok = diff < 0.01;
+  const pot = potTotal(), co = cashoutTotal(), diff = Math.abs(pot - co);
   const bar = document.getElementById('balance-bar');
+  const hasAnyCashout = players.some(p => playerCashout(p) > 0);
+
+  if (!players.length || !hasAnyCashout) {
+    bar.className = 'balance-bar na';
+    document.getElementById('balance-status').textContent = 'No cash-outs yet';
+    document.getElementById('balance-detail').textContent = '';
+    return;
+  }
+
+  const ok = diff < 0.01;
   bar.className = 'balance-bar ' + (ok ? 'ok' : 'off');
   document.getElementById('balance-status').textContent = ok
-    ? '✓ All chips accounted for'
+    ? '✓ All accounted for'
     : `⚠ Off by ${fmt(diff)}`;
-  document.getElementById('balance-detail').textContent = `${fmt(chips)} / ${fmt(pot)}`;
+  document.getElementById('balance-detail').textContent = `${fmt(co)} / ${fmt(pot)}`;
 }
 
 function renderResults() {
@@ -374,7 +614,7 @@ function renderResults() {
   }
 
   const nets = players
-    .map(p => ({ name: p.name, net: chipVal(p) - totalIn(p) }))
+    .map(p => ({ name: p.name, net: playerCashout(p) - totalIn(p) }))
     .sort((a,b) => b.net - a.net);
 
   rList.innerHTML = nets.map(n => `
@@ -385,7 +625,6 @@ function renderResults() {
       </span>
     </li>`).join('');
 
-  // Debt-minimisation settlement
   const creds = nets.filter(n => n.net >  0.005).map(n => ({...n}));
   const debts = nets.filter(n => n.net < -0.005).map(n => ({...n}));
   const txns = [];
@@ -429,9 +668,9 @@ function saveName(id) {
 function cancelEdit(id) { render(); }
 
 // ── Money form (buy-in or rebuy) ───────────────────────────────────────────
-function openMoneyForm(id, mode) {
+function openMoneyForm(id, formMode) {
   document.getElementById('money-form-label-'+id).textContent =
-    mode === 'buyin' ? 'Buy-in Amount ($)' : 'Rebuy Amount ($)';
+    formMode === 'buyin' ? 'Buy-in Amount ($)' : 'Rebuy Amount ($)';
   document.getElementById('money-input-'+id).value = '';
   document.getElementById('money-form-'+id).style.display = 'block';
   document.getElementById('money-input-'+id).focus();
@@ -443,6 +682,15 @@ function confirmMoney(id) {
   const val = parseFloat(document.getElementById('money-input-'+id).value);
   if (isNaN(val) || val <= 0) return;
   players.find(p => p.id === id).buyins.push(val);
+  save(); render();
+}
+
+function quickBuyin(id, amt) {
+  players.find(p => p.id === id).buyins.push(amt);
+  save(); render();
+}
+function quickRebuy(id, amt) {
+  players.find(p => p.id === id).buyins.push(amt);
   save(); render();
 }
 
@@ -461,9 +709,8 @@ function confirmAdd() {
   const val = document.getElementById('add-name-input').value.trim();
   if (!val) return;
   const id = nextId++;
-  players.push({ id, name: val, buyins: [], chips: [0,0,0,0,0] });
+  players.push({ id, name: val, buyins: [], chips: new Array(chips.length).fill(0), cashout: 0 });
   save(); closeAdd(); render();
-  openMoneyForm(id, 'buyin');
 }
 
 function removePlayer(id) {
@@ -471,13 +718,22 @@ function removePlayer(id) {
   save(); render();
 }
 
-// ── Chip input ─────────────────────────────────────────────────────────────
+// ── Chip input (home mode) ────────────────────────────────────────────────
 function updateChip(id, ci, val) {
-  players.find(p => p.id === id).chips[ci] = Math.max(0, parseInt(val) || 0);
-  save();
   const p = players.find(p => p.id === id);
+  p.chips[ci] = Math.max(0, parseInt(val) || 0);
+  save();
   const el = document.getElementById('chip-total-'+id);
-  if (el) el.textContent = fmt(chipVal(p));
+  if (el) el.textContent = fmt(playerCashout(p));
+  renderBalance();
+  renderResults();
+}
+
+// ── Direct cashout (casino mode) ──────────────────────────────────────────
+function updateDirectCashout(id, val) {
+  const p = players.find(p => p.id === id);
+  p.cashout = Math.max(0, parseFloat(val) || 0);
+  save();
   renderBalance();
   renderResults();
 }
@@ -485,8 +741,9 @@ function updateChip(id, ci, val) {
 // ── New game ───────────────────────────────────────────────────────────────
 function newGame() {
   if (!confirm('Start a new game? This will clear all players and chip counts.')) return;
-  players = []; nextId = 1;
+  players = []; nextId = 1; stakes = ''; rake = 0;
   localStorage.removeItem(STORAGE_KEY);
+  chips = (mode === 'home' ? PRESETS_HOME : PRESETS_CASINO).map(c => ({...c}));
   render();
 }
 
